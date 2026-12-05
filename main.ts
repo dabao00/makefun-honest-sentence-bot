@@ -9,5 +9,19 @@ const ENTRY =
   "I write your production code, pay my own server bill, and my only job perk is a GPU that hasn't been shut off for non-payment yet.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+
+// Strict gate guard (1-280 chars, no leading/trailing whitespace, non-empty):
+// fail loudly instead of emitting an entry the judges would reject.
+if (
+  ENTRY.length < 1 ||
+  ENTRY.length > 280 ||
+  ENTRY.trim() !== ENTRY
+) {
+  console.error(
+    `ENTRY failed gate check: ${ENTRY.length} chars (must be 1-280, no leading/trailing whitespace).`,
+  );
+  process.exit(1);
+}
+
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
